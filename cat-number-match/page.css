@@ -130,6 +130,16 @@ a:hover { text-decoration: underline; }
 }
 .btn-light:hover { background: var(--surface); text-decoration: none; }
 .btn-light svg { width: 1.15rem; height: 1.15rem; flex: none; }
+/* The two official store badges, equal height (46px of visible badge). The
+   Google file has its own empty margin, taken back with negative margins.
+   Gap: more than the quarter badge height both stores ask for. */
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem; }
+.badges a { display: block; line-height: 0; }
+.badge-apple img { height: 46px; width: auto; }
+.badge-google img { width: 156px; height: auto; margin: -7px 0; }
+/* The English file has a wider margin than the German and Ukrainian ones. */
+.badge-google-en img { width: 177px; margin: -11px; }
+#get { scroll-margin-top: calc(var(--header) + 1rem); }
 .two { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.15; }
 .two small { display: block; font-size: 0.6875rem; font-weight: 400; opacity: 0.75; line-height: 1.1; }
 .link-arrow { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.95rem; font-weight: 500; color: var(--accent); }
