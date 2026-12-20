@@ -15,9 +15,9 @@ export const APPSTORE_URL = 'https://apps.apple.com/app/id6847818929';
 // of the same name (=1) switches one on for a preview.
 // IOS_LIVE: both store badges and the iOS and iPadOS wording. Set to true
 // only once the App Store link opens the game in the EU too.
-export const IOS_LIVE = false || process.env.IOS_LIVE === '1';
+export const IOS_LIVE = true || process.env.IOS_LIVE === '1';
 // TERMS_LIVE: the footer link to the Terms page (not published yet).
-export const TERMS_LIVE = false || process.env.TERMS_LIVE === '1';
+export const TERMS_LIVE = true || process.env.TERMS_LIVE === '1';
 
 export const LANGS = {
   en: {

@@ -74,7 +74,7 @@ function page(key) {
         ? `<a href="#" aria-current="page" hreflang="${k}" lang="${k}" onclick="return false">${label}</a>`
         : `<a href="${href}" hreflang="${k}" lang="${k}">${label}</a>`)
     .join('\n        ');
-  const demoHref = `${GAME}?lang=${c.demoLang}`;
+  const demoHref = `${GAME}?lang=${c.demoLang}${IOS_LIVE ? '&ios=1' : ''}`;
   // With IOS_LIVE both official badges, unchanged artwork, Apple's first.
   const storeBtn = (cls) => IOS_LIVE
     ? `<div class="badges">
@@ -465,7 +465,7 @@ function page(key) {
   }
   function gameFrame() {
     var f = document.createElement('iframe');
-    f.src = GAME + '?lang=' + LANG;
+    f.src = GAME + '?lang=' + LANG${IOS_LIVE ? " + '&ios=1'" : ''};
     f.title = ${JSON.stringify(c.phone.frameTitle)};
     f.allow = 'autoplay; fullscreen';
     return f;

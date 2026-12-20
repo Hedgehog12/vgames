@@ -16,6 +16,11 @@ otherwise, so put nothing here that must stay private.
   `.vercelignore` keeps `tool/` off the website.
 - `app-ads.txt`: AdMob. Keep it at the root.
 
+Browser demo (`cat-number-match/play/`): built from the game repo, not here.
+There run `tool/web_demo/build.sh`, then replace `cat-number-match/play/` with
+its `build/web`. With `IOS_LIVE` the page adds `&ios=1`, so the demo's end
+screen offers the App Store too.
+
 Build: `node tool/landing/build.mjs`. Preview: `node tool/landing/serve.mjs`,
 then http://localhost:4600/cat-number-match/de/.
 
@@ -23,27 +28,16 @@ The privacy pages must always match what the uploaded app does (all three
 languages say the same). They are linked from the game, Play Console, App Store
 Connect and Google Cloud: do not move them.
 
-## Release day: App Store badges
+## App Store badges
 
-Both stores are ready but switched off (`IOS_LIVE = false` in
-`tool/landing/strings.mjs`). Switch on only when the App Store link opens the
-game in Germany too
-(`https://itunes.apple.com/lookup?id=6847818929&country=de` returns a result)
-and Julian says so.
+On since 20 Dec 2026 (`IOS_LIVE` in `tool/landing/strings.mjs`), switched on by
+Julian while the app was not yet in the EU App Store. Check with
+`https://itunes.apple.com/lookup?id=6847818929&country=de`. To switch off: set
+it to `false`, `node tool/landing/build.mjs`, commit, push.
 
-**The one step:** set `IOS_LIVE` to `true`, run `node tool/landing/build.mjs`,
-commit and push.
+## Terms page
 
-- It adds both official badges (Apple's first), the iOS and iPadOS wording,
-  Apple's trademark line and one App Store sentence on the privacy pages.
-- Preview without switching on: copy this folder to a temporary one, run
-  `IOS_LIVE=1 SITE_OUT=<folder>/cat-number-match node tool/landing/build.mjs`,
-  then `SITE_ROOT=<folder> node tool/landing/serve.mjs`.
-- `brand/apple-*.svg` and `brand/google-*.png` are Apple's and Google's own
-  files: never edit them.
-
-## Terms page (not published)
-
-The draft texts are in the game's private repository, `docs/legal/terms-web/`.
-To publish: copy `terms-*.html` into `tool/landing/`, set `TERMS_LIVE` to
-`true`, build, push.
+Published 20 Dec 2026 (`TERMS_LIVE` true) on Julian's decision, before a legal
+check. The master texts are in the game's private repository,
+`docs/legal/terms-web/`. To change: edit them there, copy `terms-*.html` into
+`tool/landing/`, build, push.
